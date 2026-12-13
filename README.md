@@ -1,6 +1,6 @@
-# Food Next Exit data
+# ChowRoute data
 
-Restaurant data files served through GitHub Pages for the Food Next Exit site.
+Restaurant data files served through GitHub Pages for the ChowRoute site.
 
 Places © Overture Maps Foundation (release 2026-11-18.0), under CDLA Permissive 2.0.
 Places Overture sourced from Foursquare are under the Apache License 2.0; see LICENSE-APACHE-2.0.txt.
