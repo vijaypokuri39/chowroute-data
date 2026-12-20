@@ -1,0 +1,27 @@
+# Weekly gas and diesel prices for Waybite. EIA publishes on Monday evenings (US Eastern); this runs Tuesday morning.
+name: Fuel prices
+on:
+  schedule:
+    - cron: "17 14 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fuel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to a commit: a tag can be moved to other code. This is v4.4.0. The runner's own Node 20+ does the rest.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .github
+      - run: node .github/fuel.mjs --check
+      - run: node .github/fuel.mjs
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+      - name: Commit if the prices changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuel.json.gz
+          git diff --cached --quiet || { git commit -m "Weekly fuel prices" && git push; }
